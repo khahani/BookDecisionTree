@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BookDecisionTree</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#reading">Skip to content</a>
+<svg width="0" height="0" class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v15"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16m4-16v16m4-15 5 15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M5 3h9l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3Zm8 0v6h6M9 13h6m-6 4h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1.4"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="1.5" y="16" width="7" height="6" rx="1.5"/><rect x="15.5" y="16" width="7" height="6" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 7V3h4m10 0h4v4m0 10v4h-4M7 21H3v-4"/><rect x="7" y="8" width="10" height="8" rx="1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6m0-10v.5"/></symbol>
+</svg>
+<button type="button" id="scrim" aria-label="Close sidebar"></button>
+<aside id="sidebar" aria-label="Book library">
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="8" fill="currentColor"/><g stroke="white" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25V11M6.5 8v14c4 0 7 1 9.5 3 3-2 6-3 9.5-3V8M11 12v3l5 3 5-3v-3"/></g><g fill="white"><circle cx="16" cy="8.5" r="2"/><circle cx="11" cy="11" r="1.6"/><circle cx="21" cy="11" r="1.6"/></g></svg>
+    <strong>BookDecision<span>Tree</span></strong>
+    <button id="closeNav" class="icon" aria-label="Close sidebar" data-icon="close"></button>
+  </div>
+  <button id="searchBtn" class="searchBox"><span data-icon="search"></span>Search books<kbd id="key">⌘ K</kbd></button>
+  <nav id="library" aria-label="Books and chapters"></nav>
+  <footer><span id="status" role="status"></span><button id="help" class="icon" title="Keyboard shortcuts" aria-label="Keyboard shortcuts" data-icon="info"></button></footer>
+</aside>
+<div id="workspace">
+  <header id="top">
+    <button class="icon" id="toggle" title="Toggle sidebar" aria-label="Toggle sidebar" aria-controls="sidebar" data-icon="panel"></button>
+    <nav id="crumbs" aria-label="Breadcrumb"></nav>
+    <button id="smallSearch" class="icon" aria-label="Search books" data-icon="search"></button>
+    <div id="modes" role="group" aria-label="View">
+      <button id="read" aria-label="Read" aria-pressed="true"><span data-icon="book"></span><span>Read</span></button>
+      <button id="gallery" aria-label="Diagrams" aria-pressed="false"><span data-icon="grid"></span><span>Diagrams</span></button>
+    </div>
+    <button id="theme" class="icon" title="Dark mode" aria-label="Dark mode" data-icon="moon"></button>
+  </header>
+  <main id="reading" tabindex="-1">
+    <div id="layout">
+      <article id="article"></article>
+      <nav id="toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+</div>
+<dialog id="find" aria-label="Search books">
+  <div class="find-top"><span data-icon="search"></span><input type="search" id="query" placeholder="Search all books and chapters…" aria-label="Search all books and chapters" autocomplete="off" spellcheck="false"><button data-close class="icon" data-icon="close" aria-label="Close search"></button></div>
+  <div id="hits"></div><div class="find-footer">↑ ↓ Navigate　 ↵ Open　 Esc Close</div>
+</dialog>
+<dialog id="viewer" aria-label="Full screen diagram">
+  <header><span data-icon="graph"></span><strong id="viewerTitle"></strong><button id="prev" class="icon" data-icon="left" title="Previous diagram" aria-label="Previous diagram"></button><span id="position"></span><button id="next" class="icon" data-icon="right" title="Next diagram" aria-label="Next diagram"></button><button id="goText">Read section</button><button class="icon" id="native" data-icon="expand" title="Toggle browser fullscreen" aria-label="Toggle browser fullscreen"></button><button class="icon" data-close data-icon="close" aria-label="Close diagram" title="Close (Esc)"></button></header>
+  <div id="canvas"></div>
+</dialog>
+<dialog id="shortcuts" aria-labelledby="keys">
+  <header><h2 id="keys">Keyboard shortcuts</h2><button data-close class="icon" data-icon="close" aria-label="Close shortcuts"></button></header>
+  <dl><dt>Search books</dt><dd>⌘ / Ctrl + K</dd><dt>Toggle sidebar</dt><dd>⌘ / Ctrl + B</dd><dt>Toggle theme</dt><dd>D</dd><dt>Zoom focused diagram</dt><dd>+ / −</dd><dt>Fit diagram</dt><dd>0</dd><dt>Pan focused diagram</dt><dd>Arrow keys</dd><dt>Expand focused diagram</dt><dd>F</dd><dt>Close overlay</dt><dd>Esc</dd></dl>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<!-- scripts -->
+</body></html>

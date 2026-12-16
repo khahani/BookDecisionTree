@@ -1,0 +1,13 @@
+{
+  "name": "book-decision-tree",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline, live Markdown and Mermaid reader",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "preview": "node preview/preview.mjs",
+    "test": "node --test preview/preview.test.mjs"
+  }
+}
